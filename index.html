@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Household Expense Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Household Expense Tracker</h1>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="monthly">Monthly View</button>
+            <button class="tab-btn" data-tab="consolidated">Consolidated</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <!-- Monthly View -->
+        <section id="monthly-view" class="tab-content active">
+            <div class="month-selector">
+                <button id="prev-month" class="btn-icon">&larr;</button>
+                <h2 id="current-month-display">January 2025</h2>
+                <button id="next-month" class="btn-icon">&rarr;</button>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="expense-form-container">
+                <h3>Add Expense</h3>
+                <form id="expense-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expense-date">Date</label>
+                            <input type="date" id="expense-date" required>
+                            <span class="error-message" id="date-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-category">Category</label>
+                            <select id="expense-category" required>
+                                <option value="">Select Category</option>
+                            </select>
+                            <span class="error-message" id="category-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-amount">Amount</label>
+                            <input type="number" id="expense-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                            <span class="error-message" id="amount-error"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-description">Description</label>
+                        <input type="text" id="expense-description" maxlength="200" placeholder="Optional description">
+                        <span class="error-message" id="description-error"></span>
+                    </div>
+                    <input type="hidden" id="expense-id">
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Add Expense</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Expense Table -->
+            <div class="expense-table-container">
+                <h3>Expenses</h3>
+                <div class="table-responsive">
+                    <table id="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expense-table-body">
+                            <tr class="no-data">
+                                <td colspan="5">No expenses for this month</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="2"><strong>Monthly Total:</strong></td>
+                                <td colspan="3"><strong id="monthly-total">$0.00</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consolidated View -->
+        <section id="consolidated-view" class="tab-content">
+            <h2>Expense Summary</h2>
+            
+            <!-- Summary Table -->
+            <div class="table-responsive">
+                <table id="consolidated-table">
+                    <thead>
+                        <tr id="consolidated-header">
+                            <th>Month</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="consolidated-table-body">
+                        <tr class="no-data">
+                            <td colspan="2">No expenses recorded</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td><strong>Grand Total:</strong></td>
+                            <td><strong id="grand-total">$0.00</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>Monthly Expense Trend</h3>
+                    <canvas id="monthly-trend-chart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Category Breakdown (Current Month)</h3>
+                    <canvas id="category-pie-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings View -->
+        <section id="settings-view" class="tab-content">
+            <h2>Settings</h2>
+            
+            <!-- Category Management -->
+            <div class="settings-section">
+                <h3>Manage Categories</h3>
+                <div class="category-list" id="category-list">
+                    <!-- Categories will be rendered here -->
+                </div>
+                <div class="add-category-form">
+                    <input type="text" id="new-category-name" placeholder="New category name" maxlength="50">
+                    <button class="btn btn-primary" id="add-category-btn">Add Category</button>
+                </div>
+                <span class="error-message" id="category-add-error"></span>
+            </div>
+
+            <!-- Data Management -->
+            <div class="settings-section">
+                <h3>Data Management</h3>
+                <div class="data-actions">
+                    <button class="btn btn-secondary" id="export-json-btn">Export Data (JSON)</button>
+                    <button class="btn btn-secondary" id="export-csv-btn">Export Data (CSV)</button>
+                    <label for="import-file" class="btn btn-secondary">Import Data</label>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                    <button class="btn btn-danger" id="clear-data-btn">Clear All Data</button>
+                </div>
+                <div id="import-status" class="status-message"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

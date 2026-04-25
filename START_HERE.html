@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Household Expense Tracker - Start Here</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .btn {
+            display: block;
+            padding: 15px 30px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        .btn-secondary {
+            background: #2196F3;
+        }
+        .btn-secondary:hover {
+            background: #1976D2;
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+        .features {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        .features h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .note strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Household Expense Tracker</h1>
+        <p class="subtitle">Track your household expenses with ease</p>
+
+        <div class="button-container">
+            <a href="index.html" class="btn">🚀 Launch Application</a>
+            <a href="QUICK_START.md" class="btn btn-secondary">📖 Quick Start Guide</a>
+            <a href="README.md" class="btn btn-secondary">📚 Full Documentation</a>
+        </div>
+
+        <div class="features">
+            <h2>Features</h2>
+            <ul>
+                <li>Track monthly expenses across multiple categories</li>
+                <li>Add, edit, and delete expenses easily</li>
+                <li>Manage custom expense categories</li>
+                <li>View consolidated summary with charts</li>
+                <li>Export data to JSON or CSV</li>
+                <li>Import data from backups</li>
+                <li>Responsive design (works on mobile)</li>
+                <li>No installation required - runs in browser</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>📌 Important:</strong> This application stores data in your browser's LocalStorage. 
+            Make sure to export your data regularly to avoid losing it if you clear browser data.
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666;">
+            <p>Click "Launch Application" above to get started!</p>
+        </div>
+    </div>
+</body>
+</html>
