@@ -6,7 +6,7 @@ This document outlines the technical design for the Household Expense Tracker we
 
 ## System Architecture
 
-### High-Level Architecture
+### High-Level Architecturee
 
 ```
 +--------------------------------------------------+
